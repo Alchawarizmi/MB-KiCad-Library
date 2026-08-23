@@ -43,7 +43,7 @@ jobs:
           python3 tools/build_release.py --output dist
 
       - name: Upload release ZIP
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: MB-KiCad-Library-KiCad10
           path: |
