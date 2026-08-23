@@ -1,0 +1,13 @@
+(kicad_symbol_lib
+  (version 20241209)
+  (symbol "supplier_field"
+    (property "Reference" "U")
+    (property "Value" "supplier_field")
+    (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+    (property "Datasheet" "https://example.com/part.pdf")
+    (property "Description" "Supplier field fixture")
+    (property "Manufacturer" "Example Semiconductor")
+    (property "MPN" "supplier_field")
+    (property "LCSC" "C12345")
+  )
+)

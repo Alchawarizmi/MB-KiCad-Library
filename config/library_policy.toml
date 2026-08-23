@@ -1,0 +1,49 @@
+[toolchain]
+kicad_major = 10
+kicad_ci_image = "kicad/kicad:10.0"
+
+[paths]
+path_variable = "MB_KICAD_LIB"
+submodule_path = "lib/MB-KiCad-Library"
+
+[policy]
+required_symbol_properties = ["Reference", "Value", "Footprint", "Datasheet", "Description", "Manufacturer", "MPN"]
+warn_if_symbol_name_differs_from_mpn = true
+require_internal_pin_pad_match = true
+require_symbol_file_name_match = true
+require_footprint_file_name_match = true
+require_footprint_courtyard = true
+require_footprint_fab = true
+require_footprint_reference_value = true
+allowed_stock_3d_variables = ["KICAD10_3DMODEL_DIR"]
+public_asset_denied_terms = ["customer", "confidential", "nda"]
+forbidden_supplier_properties = ["LCSC", "DigiKey", "Mouser", "Farnell"]
+placeholder_values = ["~", "-", "n/a", "tbd", "todo"]
+
+[symbol_libraries]
+MB_Analog = "Analog ICs and analog signal-chain parts"
+MB_Clock = "Oscillators, clocks, timing and frequency-control parts"
+MB_Connector = "Connector symbols not available or not suitable in stock KiCad libraries"
+MB_Digital = "Digital logic and digital support ICs"
+MB_Interface = "Communication, bus, isolation and interface ICs"
+MB_MCU = "Microcontrollers, processors and programmable controllers"
+MB_Memory = "Memory devices and non-volatile storage"
+MB_Module = "Modules, SOMs, radio modules and board-level subassemblies"
+MB_Power = "Power management, regulators, supervisors and power-control ICs"
+MB_RF = "RF, wireless and high-frequency ICs and modules"
+MB_Sensor = "Sensors and measurement ICs"
+MB_Misc = "Qualified parts that do not yet justify a dedicated category"
+
+[footprint_libraries]
+MB_Connector = "Custom and qualified connector footprints"
+MB_Module = "Modules and board-level subassembly footprints"
+MB_Package_SMD = "Custom SMD package footprints"
+MB_Package_THT = "Custom through-hole package footprints"
+MB_Mechanical = "Mechanical, mounting and non-electrical footprints"
+
+[model_libraries]
+MB_Connector = "Connector 3D models"
+MB_Module = "Module 3D models"
+MB_Package_SMD = "SMD package 3D models"
+MB_Package_THT = "Through-hole package 3D models"
+MB_Mechanical = "Mechanical 3D models"

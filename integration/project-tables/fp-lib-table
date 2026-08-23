@@ -1,0 +1,8 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "MB_Connector") (type "KiCad") (uri "${KIPRJMOD}/lib/MB-KiCad-Library/footprints/MB_Connector.pretty") (options "") (descr "Custom and qualified connector footprints"))
+	(lib (name "MB_Module") (type "KiCad") (uri "${KIPRJMOD}/lib/MB-KiCad-Library/footprints/MB_Module.pretty") (options "") (descr "Modules and board-level subassembly footprints"))
+	(lib (name "MB_Package_SMD") (type "KiCad") (uri "${KIPRJMOD}/lib/MB-KiCad-Library/footprints/MB_Package_SMD.pretty") (options "") (descr "Custom SMD package footprints"))
+	(lib (name "MB_Package_THT") (type "KiCad") (uri "${KIPRJMOD}/lib/MB-KiCad-Library/footprints/MB_Package_THT.pretty") (options "") (descr "Custom through-hole package footprints"))
+	(lib (name "MB_Mechanical") (type "KiCad") (uri "${KIPRJMOD}/lib/MB-KiCad-Library/footprints/MB_Mechanical.pretty") (options "") (descr "Mechanical, mounting and non-electrical footprints"))
+)

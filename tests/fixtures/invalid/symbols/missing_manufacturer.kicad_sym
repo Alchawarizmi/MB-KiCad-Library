@@ -1,0 +1,12 @@
+(kicad_symbol_lib
+  (version 20241209)
+  (symbol "missing_manufacturer"
+    (property "Reference" "U")
+    (property "Value" "missing_manufacturer")
+    (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+    (property "Datasheet" "https://example.com/part.pdf")
+    (property "Description" "Missing manufacturer fixture")
+    (property "Manufacturer" "")
+    (property "MPN" "missing_manufacturer")
+  )
+)

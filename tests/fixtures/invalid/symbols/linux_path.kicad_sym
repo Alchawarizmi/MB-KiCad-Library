@@ -1,0 +1,12 @@
+(kicad_symbol_lib
+  (version 20241209)
+  (symbol "linux_path"
+    (property "Reference" "U")
+    (property "Value" "linux_path")
+    (property "Footprint" "/home/example/private.kicad_mod")
+    (property "Datasheet" "https://example.com/part.pdf")
+    (property "Description" "Absolute Linux path fixture")
+    (property "Manufacturer" "Example Semiconductor")
+    (property "MPN" "linux_path")
+  )
+)

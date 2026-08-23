@@ -1,0 +1,12 @@
+(kicad_symbol_lib
+  (version 20241209)
+  (symbol "bad_nickname"
+    (property "Reference" "U")
+    (property "Value" "bad_nickname")
+    (property "Footprint" "MB_Unknown:SomePackage")
+    (property "Datasheet" "https://example.com/part.pdf")
+    (property "Description" "Unknown MB nickname fixture")
+    (property "Manufacturer" "Example Semiconductor")
+    (property "MPN" "bad_nickname")
+  )
+)

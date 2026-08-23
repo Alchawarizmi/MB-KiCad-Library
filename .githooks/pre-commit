@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+PYTHON_BIN="${PYTHON_BIN:-python}"
+
+"$PYTHON_BIN" -m unittest discover
+"$PYTHON_BIN" tools/generate_tables.py --check
+"$PYTHON_BIN" tools/generate_component_index.py --check
+"$PYTHON_BIN" tools/check_library.py --changed

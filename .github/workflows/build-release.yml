@@ -1,0 +1,63 @@
+name: Build Library Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate semantic version tag
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: >-
+          [[ "${GITHUB_REF_NAME}" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$ ]]
+
+      - name: Run quality gate
+        run: >-
+          docker run --rm
+          --user "$(id -u):$(id -g)"
+          -e HOME=/tmp
+          -v "$PWD:/work"
+          -w /work
+          kicad/kicad:10.0
+          python3 tools/check_all.py --require-kicad
+
+      - name: Build packed KiCad 10 release
+        run: >-
+          docker run --rm
+          --user "$(id -u):$(id -g)"
+          -e HOME=/tmp
+          -v "$PWD:/work"
+          -w /work
+          kicad/kicad:10.0
+          python3 tools/build_release.py --output dist
+
+      - name: Upload release ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: MB-KiCad-Library-KiCad10
+          path: |
+            dist/MB-KiCad-Library-KiCad10.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "${GITHUB_REF_NAME}"
+          dist/MB-KiCad-Library-KiCad10.zip
+          dist/SHA256SUMS.txt
+          --verify-tag
+          --generate-notes

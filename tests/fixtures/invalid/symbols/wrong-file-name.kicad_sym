@@ -1,0 +1,12 @@
+(kicad_symbol_lib
+  (version 20241209)
+  (symbol "RIGHTNAME"
+    (property "Reference" "U")
+    (property "Value" "RIGHTNAME")
+    (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+    (property "Datasheet" "https://example.com/part.pdf")
+    (property "Description" "Filename mismatch fixture")
+    (property "Manufacturer" "Example Semiconductor")
+    (property "MPN" "RIGHTNAME")
+  )
+)

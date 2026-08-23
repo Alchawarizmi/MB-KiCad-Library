@@ -1,0 +1,73 @@
+name: KiCad Project CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  erc-drc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project and frozen library submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Locate KiCad project
+        id: project
+        shell: bash
+        run: |
+          mapfile -d '' -t projects < <(find . -maxdepth 1 -type f -name '*.kicad_pro' -print0)
+          test "${#projects[@]}" -eq 1 || {
+            echo "Expected exactly one .kicad_pro in repository root; found ${#projects[@]}" >&2
+            exit 1
+          }
+          pro="${projects[0]}"
+          base="${pro%.kicad_pro}"
+          test -f "${base}.kicad_sch" || { echo "Missing ${base}.kicad_sch" >&2; exit 1; }
+          test -f "${base}.kicad_pcb" || { echo "Missing ${base}.kicad_pcb" >&2; exit 1; }
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare report directory
+        run: mkdir -p .ci-reports
+
+      - name: ERC
+        run: >-
+          docker run --rm
+          --user "$(id -u):$(id -g)"
+          -e HOME=/tmp
+          -e MB_KICAD_LIB=/work/lib/MB-KiCad-Library
+          -v "$PWD:/work"
+          -w /work
+          kicad/kicad:10.0
+          kicad-cli sch erc
+          --output /work/.ci-reports/erc.rpt
+          --severity-error --severity-warning --exit-code-violations
+          "${{ steps.project.outputs.base }}.kicad_sch"
+
+      - name: DRC + schematic parity
+        run: >-
+          docker run --rm
+          --user "$(id -u):$(id -g)"
+          -e HOME=/tmp
+          -e MB_KICAD_LIB=/work/lib/MB-KiCad-Library
+          -v "$PWD:/work"
+          -w /work
+          kicad/kicad:10.0
+          kicad-cli pcb drc
+          --output /work/.ci-reports/drc.rpt
+          --severity-error --severity-warning --exit-code-violations
+          --schematic-parity --refill-zones
+          "${{ steps.project.outputs.base }}.kicad_pcb"
+
+      - name: Upload ERC/DRC reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-erc-drc-reports
+          path: .ci-reports/
+          if-no-files-found: warn

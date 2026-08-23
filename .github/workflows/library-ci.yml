@@ -1,0 +1,79 @@
+name: Library CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: Policy + KiCad 10 validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python -m unittest discover -v
+
+      - name: Check generated library tables
+        run: python tools/generate_tables.py --check
+
+      - name: Check generated component index
+        run: python tools/generate_component_index.py --check
+
+      - name: Check library policy and pin/pad mapping
+        run: python tools/check_library.py
+
+      - name: Validate with official KiCad Docker image
+        run: >-
+          docker run --rm
+          --user "$(id -u):$(id -g)"
+          -e HOME=/tmp
+          -v "$PWD:/work"
+          -w /work
+          kicad/kicad:10.0
+          python3 tools/validate_with_kicad.py --require-kicad
+
+  upstream-klc:
+    name: Upstream KLC advisory
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Get KiCad library utilities
+        run: git clone --depth 1 https://gitlab.com/kicad/libraries/kicad-library-utils.git .ci/kicad-library-utils
+
+      - name: Install KLC checker dependencies
+        run: python -m pip install -r .ci/kicad-library-utils/requirements.txt
+
+      - name: Check symbols against current KLC
+        shell: bash
+        run: |
+          mapfile -t files < <(find symbols -type f -name '*.kicad_sym' -print)
+          if [ "${#files[@]}" -gt 0 ]; then
+            python .ci/kicad-library-utils/klc-check/check_symbol.py "${files[@]}"
+          fi
+
+      - name: Check footprints against current KLC
+        shell: bash
+        run: |
+          mapfile -t files < <(find footprints -type f -name '*.kicad_mod' -print)
+          if [ "${#files[@]}" -gt 0 ]; then
+            python .ci/kicad-library-utils/klc-check/check_footprint.py "${files[@]}" -vv
+          fi

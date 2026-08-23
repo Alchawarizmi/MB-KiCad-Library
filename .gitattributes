@@ -1,0 +1,13 @@
+* text=auto
+*.kicad_sym text eol=lf
+*.kicad_mod text eol=lf
+sym-lib-table text eol=lf
+fp-lib-table text eol=lf
+*.toml text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.step binary
+*.stp binary
+*.igs binary
+*.iges binary

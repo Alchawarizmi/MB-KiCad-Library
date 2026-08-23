@@ -1,0 +1,15 @@
+(kicad_symbol_lib
+  (version 20241209)
+  (symbol "missing_footprint"
+    (property "Reference" "U")
+    (property "Value" "missing_footprint")
+    (property "Footprint" "MB_Test:Does_Not_Exist")
+    (property "Datasheet" "https://example.com/part.pdf")
+    (property "Description" "Missing internal footprint fixture")
+    (property "Manufacturer" "Example Semiconductor")
+    (property "MPN" "missing_footprint")
+    (symbol "missing_footprint_0_1"
+      (pin input line (at 0 0 0) (length 2.54) (name "IN") (number "1"))
+    )
+  )
+)

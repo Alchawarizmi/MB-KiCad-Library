@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "MB-KiCad-Library") (type "Table") (uri "${KIPRJMOD}/lib/MB-KiCad-Library/integration/project-tables/sym-lib-table") (options "") (descr "Frozen MB-KiCad-Library submodule table"))
+)

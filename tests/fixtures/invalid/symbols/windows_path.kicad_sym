@@ -1,0 +1,12 @@
+(kicad_symbol_lib
+  (version 20241209)
+  (symbol "windows_path"
+    (property "Reference" "U")
+    (property "Value" "windows_path")
+    (property "Footprint" "C:/Users/example/private.kicad_mod")
+    (property "Datasheet" "https://example.com/part.pdf")
+    (property "Description" "Absolute Windows path fixture")
+    (property "Manufacturer" "Example Semiconductor")
+    (property "MPN" "windows_path")
+  )
+)

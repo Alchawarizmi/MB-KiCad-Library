@@ -1,0 +1,12 @@
+(kicad_symbol_lib
+  (version 20241209)
+  (symbol "missing_datasheet"
+    (property "Reference" "U")
+    (property "Value" "missing_datasheet")
+    (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+    (property "Datasheet" "")
+    (property "Description" "Missing datasheet fixture")
+    (property "Manufacturer" "Example Semiconductor")
+    (property "MPN" "missing_datasheet")
+  )
+)

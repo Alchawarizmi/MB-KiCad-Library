@@ -1,0 +1,25 @@
+# KiCad/editor temporary files
+*.lck
+~*.lck
+*.bak
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.kicad_sym-bak
+*.kicad_mod-bak
+*-backups/
+*.kicad_prl
+
+# Validation/build outputs
+.tmp-validation/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

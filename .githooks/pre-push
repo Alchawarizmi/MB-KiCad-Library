@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+PYTHON_BIN="${PYTHON_BIN:-python}"
+
+"$PYTHON_BIN" tools/check_all.py --require-kicad
